@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-magenta: #FF00FF;
+  --coral-pink: #FF6B6B;
+  --hot-pink: #fe0686;
+  --dusty-rose: #844871;
+  --violet-pink: #f52fff;
+  --black: #000000;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background-color: var(--black);
+  color: #ffffff;
+}
+
+/* Fond animé amélioré */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  background: 
+    linear-gradient(45deg, 
+      var(--neon-magenta) 0%, 
+      var(--coral-pink) 25%, 
+      var(--hot-pink) 50%, 
+      var(--dusty-rose) 75%, 
+      var(--violet-pink) 100%),
+    radial-gradient(circle at 20% 80%, 
+      rgba(255, 0, 255, 0.3) 0%, 
+      transparent 50%),
+    radial-gradient(circle at 80% 20%, 
+      rgba(254, 6, 134, 0.2) 0%, 
+      transparent 50%);
+  background-size: 400% 400%, 200% 200%, 200% 200%;
+  background-blend-mode: screen, overlay, overlay;
+  animation: 
+    gradientBG 20s ease infinite,
+    pulseGlow 10s ease-in-out infinite;
+  z-index: -2;
+  filter: brightness(1.1);
+}
+
+@keyframes gradientBG {
+  0%, 100% { 
+    background-position: 0% 50%, 0% 0%, 100% 100%; 
+  }
+  50% { 
+    background-position: 100% 50%, 100% 100%, 0% 0%; 
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    filter: brightness(1.1) hue-rotate(0deg);
+    opacity: 0.9;
+  }
+  50% { 
+    filter: brightness(1.3) hue-rotate(15deg);
+    opacity: 1;
+  }
+}
+
+/* Overlay amélioré avec dégradé */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.85) 50%,
+      rgba(0, 0, 0, 0.95) 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 0, 255, 0.1) 0%,
+      transparent 25%,
+      rgba(254, 6, 134, 0.1) 100%
+    );
+  background-blend-mode: overlay, screen;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Effets de particules optionnels */
+.particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background: radial-gradient(circle, var(--neon-magenta) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 20s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) translateX(0) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Effet de scanlines pour ambiance cyberpunk */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 95%,
+    rgba(255, 0, 255, 0.03) 95%
+  );
+  background-size: 100% 4px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.3;
+  animation: scanline 10s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+/* Classes utilitaires pour le texte */
+.text-glow {
+  text-shadow: 
+    0 0 10px var(--neon-magenta),
+    0 0 20px var(--neon-magenta),
+    0 0 30px rgba(255, 0, 255, 0.5);
+}
+
+.text-glow-pink {
+  text-shadow: 
+    0 0 10px var(--hot-pink),
+    0 0 20px var(--hot-pink),
+    0 0 30px rgba(254, 6, 134, 0.5);
+}
+
+/* Optimisation pour les préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg,
+  .particle,
+  .scanlines {
+    animation: none !important;
+  }
+  
+  .animated-bg {
+    background: linear-gradient(135deg, 
+      var(--neon-magenta) 0%, 
+      var(--hot-pink) 50%, 
+      var(--violet-pink) 100%);
+  }
+}
+
+/* Support du mode sombre */
+@media (prefers-color-scheme: dark) {
+  .overlay {
+    background: 
+      radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.9) 60%,
+        rgba(0, 0, 0, 0.95) 100%
+      );
+  }
+}
+
+/* Optimisations mobiles */
+@media (max-width: 768px) {
+  .animated-bg {
+    animation-duration: 30s;
+    background-size: 600% 600%, 300% 300%, 300% 300%;
+  }
+}
+@keyframes slideIn {
+  from { width: 0%; }
+  to { width: var(--progression-width); }
+}
+
+.progress-bar {
+  animation: slideIn 1.5s ease-out forwards;
+}
